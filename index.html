@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Насладись прогулкой в горах</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4e78ac;
+            --secondary-color: #236c83;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('img/i (5).webp');
+            background-size: cover;
+            background-position: center;
+            color: rgba(255, 255, 255, 0.526);
+            padding: 100px 0;
+            text-align: center;
+        }
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: rgb(255, 255, 255);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+        }
+        
+        .navbar-brand, .nav-link {
+            color: rgb(0, 0, 0) !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .price-highlight {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .program-card {
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .special-offer-card {
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+        .special-offer-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transform: scale(1.02);
+        }
+        
+        .badge-offer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff6272;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .offer-price {
+            font-size: 1.8rem;
+            color: #ff6272;
+            font-weight: bold;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        
+        .notification-bell {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .notification-bell:hover {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация с бургер-меню -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mountains"></i> Горные приключения
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Программы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#specials">Спецпредложения</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#directions">Направления</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Отзывы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="display-4 fw-bold">НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ</h1>
+            <p class="lead">С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ</p>
+            <div class="row mt-5 justify-content-center">
+                <div class="col-md-3 mb-3">
+                    <div class="bg-light text-dark p-3 rounded">
+                        <h5>Стандарт</h5>
+                        <p class="price-highlight">1,5 млн. рублей</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="bg-light text-dark p-3 rounded">
+                        <h5>Эконом</h5>
+                        <p class="price-highlight">0,5 млн. рублей</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-lg mt-4" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                Забронировать сейчас
+            </button>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Межкрайне все горные массивы мира вместе с нами</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="lead">Мы объединяем лучшие горные маршруты со всего мира. Наша команда профессиональных гидов с многолетним опытом проведет вас самыми живописными тропами, откроет секретные места и обеспечит полную безопасность во время путешествия.</p>
+                    <p>Наша база расположена в центре города, что обеспечивает удобный доступ ко всем необходимым услугам перед началом и после завершения маршрута.</p>
+                </div>
+                <div class="col-md-6">
+                    <!-- Карусель -->
+                    <div id="mountainCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#mountainCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#mountainCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#mountainCarousel" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner rounded">
+                            <div class="carousel-item active">
+                                <img src="img/i (1).webp" class="d-block w-100" alt="Горный пейзаж 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/i (2).webp" class="d-block w-100" alt="Горный пейзаж 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/i (3).webp" class="d-block w-100" alt="Горный пейзаж 3">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#mountainCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#mountainCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Программы -->
+    <section class="py-5" id="programs">
+        <div class="container">
+            <h2 class="text-center section-title">Лучшие программы для тебя</h2>
+            <p class="text-center mb-5">Мы разработали специальные программы, которые подходят как для новичков, так и для опытных туристов. Каждая программа включает в себя полное техническое обеспечение и информационную поддержку.</p>
+            
+            <!-- Табы -->
+            <ul class="nav nav-tabs mb-4" id="programTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="beginner-tab" data-bs-toggle="tab" data-bs-target="#beginner" type="button" role="tab">Для начинающих</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="advanced-tab" data-bs-toggle="tab" data-bs-target="#advanced" type="button" role="tab">Для продвинутых</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="family-tab" data-bs-toggle="tab" data-bs-target="#family" type="button" role="tab">Семейные</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="programTabsContent">
+                <div class="tab-pane fade show active" id="beginner" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Введение в горный туризм</h5>
+                                    <p class="card-text">Идеальная программа для тех, кто только начинает знакомство с горами. Безопасные маршруты, обучение основам и незабываемые впечатления.</p>
+                                    <p class="price-highlight">от 0,5 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Выходные в горах</h5>
+                                    <p class="card-text">Короткий, но насыщенный маршрут для тех, у кого мало времени. За два дня вы познакомитесь с красотами гор и получите заряд энергии.</p>
+                                    <p class="price-highlight">от 0,7 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Фототур для новичков</h5>
+                                    <p class="card-text">Совместите прогулку по горам с обучением искусству фотографии. Профессиональный фотограф научит вас делать потрясающие снимки.</p>
+                                    <p class="price-highlight">от 0,9 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="advanced" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Экстремальный восход</h5>
+                                    <p class="card-text">Для опытных туристов, готовых к сложным маршрутам и ночным переходам. Восхождение на рассвете - незабываемое зрелище.</p>
+                                    <p class="price-highlight">от 1,2 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Многодневный треккинг</h5>
+                                    <p class="card-text">Погрузитесь в мир гор на несколько дней. Ночевки в палатках, приготовление пищи на костре и полное единение с природой.</p>
+                                    <p class="price-highlight">от 1,5 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Альпинистский интенсив</h5>
+                                    <p class="card-text">Профессиональная программа с элементами альпинизма. Требуется хорошая физическая подготовка и предыдущий опыт.</p>
+                                    <p class="price-highlight">от 2,0 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="family" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Семейный пикник</h5>
+                                    <p class="card-text">Легкая прогулка с детьми к живописному месту для пикника. Игры, развлечения и знакомство с природой для всей семьи.</p>
+                                    <p class="price-highlight">от 0,4 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Образовательный поход</h5>
+                                    <p class="card-text">Интерактивный маршрут, где дети и взрослые узнают о флоре, фауне и геологии горного региона.</p>
+                                    <p class="price-highlight">от 0,6 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card program-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Рождественские каникулы</h5>
+                                    <p class="card-text">Специальная зимняя программа с катанием на санках, строительством снежных крепостей и горячим шоколадом у костра.</p>
+                                    <p class="price-highlight">от 0,8 млн. руб.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Специальные предложения -->
+    <section class="py-5 bg-light" id="specials">
+        <div class="container">
+            <h2 class="text-center section-title">Специальные предложения</h2>
+            <p class="text-center mb-5">Только сейчас! Ограниченные по времени предложения со скидками до 30%. Успейте забронировать!</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card special-offer-card h-100 position-relative">
+                        <span class="badge-offer">-25%</span>
+                        <div class="card-body">
+                            <h5 class="card-title">Раннее бронирование</h5>
+                            <p class="card-text">Забронируйте тур за 3 месяца до начала и получите скидку 25%. Идеально для планирования отпуска!</p>
+                            <div class="mt-3">
+                                <p class="original-price mb-1">2,0 млн. руб.</p>
+                                <p class="offer-price">1,5 млн. руб.</p>
+                            </div>
+                            <button class="btn btn-primary mt-2" onclick="bookSpecialOffer('Раннее бронирование', '1,5 млн. руб.')">
+                                Забронировать со скидкой
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card special-offer-card h-100 position-relative">
+                        <span class="badge-offer">-30%</span>
+                        <div class="card-body">
+                            <h5 class="card-title">Семейный пакет</h5>
+                            <p class="card-text">Скидка 30% для семей от 4 человек. Отличная возможность провести время вместе в горах!</p>
+                            <div class="mt-3">
+                                <p class="original-price mb-1">3,2 млн. руб.</p>
+                                <p class="offer-price">2,24 млн. руб.</p>
+                            </div>
+                            <button class="btn btn-primary mt-2" onclick="bookSpecialOffer('Семейный пакет', '2,24 млн. руб.')">
+                                Забронировать со скидкой
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card special-offer-card h-100 position-relative">
+                        <span class="badge-offer">-20%</span>
+                        <div class="card-body">
+                            <h5 class="card-title">Последняя минута</h5>
+                            <p class="card-text">Горящие предложения! Скидка 20% на туры, начинающиеся в ближайшие 2 недели.</p>
+                            <div class="mt-3">
+                                <p class="original-price mb-1">1,5 млн. руб.</p>
+                                <p class="offer-price">1,2 млн. руб.</p>
+                            </div>
+                            <button class="btn btn-primary mt-2" onclick="bookSpecialOffer('Последняя минута', '1,2 млн. руб.')">
+                                Забронировать со скидкой
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary" onclick="subscribeToNotifications()">
+                    <i class="bi bi-bell-fill"></i> Уведомлять о новых акциях
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Направления -->
+    <section class="py-5" id="directions">
+        <div class="container">
+            <h2 class="text-center section-title">Полимерные направления</h2>
+            
+            <!-- Аккордеон -->
+            <div class="accordion" id="directionsAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            Альпийские маршруты
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#directionsAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Тип</th>
+                                            <th>Модель</th>
+                                            <th>Реализация</th>
+                                            <th>Дополнительная работа</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Групповой</td>
+                                            <td>Альпы-1</td>
+                                            <td>Июль-август</td>
+                                            <td>Фотосъемка</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Индивидуальный</td>
+                                            <td>Альпы-2</td>
+                                            <td>Сентябрь</td>
+                                            <td>Видеосъемка</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            Кавказские тропы
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#directionsAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Тип</th>
+                                            <th>Модель</th>
+                                            <th>Реализация</th>
+                                            <th>Дополнительная работа</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Групповой</td>
+                                            <td>Кавказ-1</td>
+                                            <td>Июнь-июль</td>
+                                            <td>Дегустация местной кухни</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Индивидуальный</td>
+                                            <td>Кавказ-2</td>
+                                            <td>Август</td>
+                                            <td>Посещение минеральных источников</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            Уральские просторы
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#directionsAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Тип</th>
+                                            <th>Модель</th>
+                                            <th>Реализация</th>
+                                            <th>Дополнительная работа</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Групповой</td>
+                                            <td>Урал-1</td>
+                                            <td>Июль</td>
+                                            <td>Сбор ягод и грибов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Индивидуальный</td>
+                                            <td>Урал-2</td>
+                                            <td>Август-сентябрь</td>
+                                            <td>Знакомство с местными ремеслами</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="py-5 bg-light" id="reviews">
+        <div class="container">
+            <h2 class="text-center section-title">Благ о путешествиях</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Анна и Сергей</h5>
+                            <p class="card-text">"Наше путешествие в Альпы превзошло все ожидания! Организация на высшем уровне, гиды профессионалы, а виды просто захватывают дух. Обязательно вернемся снова!"</p>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Дмитрий</h5>
+                            <p class="card-text">"Как опытный турист, могу сказать, что команда подобрана идеально. Маршруты продуманы до мелочей, безопасность на высоте. Рекомендую всем, кто хочет настоящего горного приключения!"</p>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и форма -->
+    <section class="py-5" id="contact">
+        <div class="container">
+            <h2 class="text-center section-title">Свяжитесь с нами</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4>Наши контакты</h4>
+                    <p><i class="bi bi-geo-alt-fill"></i> г. Москва, ул. Горная, д. 15</p>
+                    <p><i class="bi bi-telephone-fill"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope-fill"></i> info@mountain-adventures.ru</p>
+                    <p><i class="bi bi-clock-fill"></i> Пн-Пт: 9:00-18:00</p>
+                    
+                    <h4 class="mt-4">Социальные сети</h4>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-primary"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-primary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-outline-primary"><i class="bi bi-telegram"></i></a>
+                        <a href="#" class="btn btn-outline-primary"><i class="bi bi-youtube"></i></a>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-outline-secondary" onclick="testToasts()">Тест уведомлений</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <!-- Форма с валидацией -->
+                    <form class="needs-validation" novalidate id="contactForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="name" required>
+                            <div class="invalid-feedback">
+                                Пожалуйста, введите ваше имя.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                            <div class="invalid-feedback">
+                                Пожалуйста, введите корректный email.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                            <div class="invalid-feedback">
+                                Пожалуйста, введите ваш телефон.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="program" class="form-label">Интересующая программа</label>
+                            <select class="form-select" id="program" required>
+                                <option value="" selected disabled>Выберите программу</option>
+                                <option value="beginner">Для начинающих</option>
+                                <option value="advanced">Для продвинутых</option>
+                                <option value="family">Семейные</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Пожалуйста, выберите программу.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2023 Горные приключения. Все права защищены.</p>
+            <p>Насладись прогулкой в горах с командой единомышленников</p>
+        </div>
+    </footer>
+
+    <!-- Кнопка уведомлений -->
+    <div class="notification-bell" onclick="showRandomSpecialOffer()">
+        <i class="bi bi-bell-fill"></i>
+    </div>
+
+    <!-- Контейнер для Toast уведомлений -->
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Бронирование тура</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Поздравляем с решением отправиться в горное приключение! Заполните форму ниже, и наш менеджер свяжется с вами в ближайшее время для уточнения деталей.</p>
+                    
+                    <form class="needs-validation" novalidate id="bookingForm">
+                        <div class="mb-3">
+                            <label for="bookingName" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="bookingName" required>
+                            <div class="invalid-feedback">
+                                Пожалуйста, введите ваше имя.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingPhone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="bookingPhone" required>
+                            <div class="invalid-feedback">
+                                Пожалуйста, введите ваш телефон.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingDate" class="form-label">Предпочтительные даты</label>
+                            <input type="text" class="form-control" id="bookingDate" placeholder="Например: 15-20 июля">
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingProgram" class="form-label">Программа</label>
+                            <select class="form-select" id="bookingProgram" required>
+                                <option value="" selected disabled>Выберите программу</option>
+                                <option value="standard">Стандарт (1,5 млн. руб.)</option>
+                                <option value="economy">Эконом (0,5 млн. руб.)</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Пожалуйста, выберите программу.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="submitBooking">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Валидация форм
+        (function () {
+            'use strict'
+            
+            // Получаем все формы, к которым нужно применить кастомные стили валидации Bootstrap
+            var forms = document.querySelectorAll('.needs-validation')
+            
+            // Перебираем их и предотвращаем отправку
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+        
+        // Улучшенная функция Toast уведомлений
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            
+            // Цвета для разных типов уведомлений
+            const bgColors = {
+                'success': 'bg-success',
+                'error': 'bg-danger',
+                'warning': 'bg-warning',
+                'info': 'bg-info'
+            };
+            
+            const bgColor = bgColors[type] || 'bg-primary';
+            
+            // Создаем элемент тоста
+            const toastEl = document.createElement('div');
+            toastEl.className = `toast align-items-center text-white ${bgColor} border-0`;
+            toastEl.setAttribute('role', 'alert');
+            toastEl.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle-fill' : 
+                                      type === 'error' ? 'bi-exclamation-triangle-fill' : 
+                                      type === 'warning' ? 'bi-exclamation-circle-fill' : 
+                                      'bi-info-circle-fill'} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toastEl);
+            
+            // Инициализируем и показываем тост
+            const toast = new bootstrap.Toast(toastEl, {
+                autohide: true,
+                delay: 5000
+            });
+            toast.show();
+            
+            // Удаляем тост из DOM после скрытия
+            toastEl.addEventListener('hidden.bs.toast', function() {
+                toastEl.remove();
+            });
+        }
+        
+        // Обработка отправки формы бронирования
+        document.getElementById('submitBooking').addEventListener('click', function() {
+            const form = document.getElementById('bookingForm');
+            if (form.checkValidity()) {
+                showToast('Заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.', 'success');
+                // Закрываем модальное окно
+                const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+                modal.hide();
+                // Сбрасываем форму
+                form.reset();
+                form.classList.remove('was-validated');
+            } else {
+                form.classList.add('was-validated');
+                showToast('Пожалуйста, заполните все обязательные поля правильно.', 'warning');
+            }
+        });
+        
+        // Обработка отправки контактной формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                showToast('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.', 'success');
+                this.reset();
+                this.classList.remove('was-validated');
+            } else {
+                this.classList.add('was-validated');
+                showToast('Пожалуйста, заполните все обязательные поля.', 'warning');
+            }
+        });
+        
+        // Функция для тестирования разных типов уведомлений
+        function testToasts() {
+            showToast('Это успешное уведомление!', 'success');
+            setTimeout(() => {
+                showToast('Это предупреждение!', 'warning');
+            }, 1000);
+            setTimeout(() => {
+                showToast('Это сообщение об ошибке!', 'error');
+            }, 2000);
+            setTimeout(() => {
+                showToast('Это информационное сообщение!', 'info');
+            }, 3000);
+        }
+        
+        // Функции для специальных предложений
+        
+        // Бронирование специального предложения
+        function bookSpecialOffer(offerName, price) {
+            showToast(`Вы выбрали "${offerName}" за ${price}. Наш менеджер свяжется с вами для подтверждения!`, 'success');
+            
+            // Имитация отправки данных на сервер
+            setTimeout(() => {
+                showToast(`Бронирование "${offerName}" подтверждено! Подробности отправлены на вашу почту.`, 'info');
+            }, 2000);
+        }
+        
+        // Подписка на уведомления об акциях
+        function subscribeToNotifications() {
+            const email = prompt('Введите ваш email для получения уведомлений о новых акциях:');
+            if (email) {
+                showToast(`Спасибо! Мы будем отправлять уведомления о новых акциях на ${email}`, 'success');
+                
+                // Имитация сохранения подписки
+                localStorage.setItem('specialOffersSubscription', 'true');
+                localStorage.setItem('subscriberEmail', email);
+            }
+        }
+        
+        // Показать случайное специальное предложение
+        function showRandomSpecialOffer() {
+            const offers = [
+                {
+                    title: "Раннее бронирование",
+                    discount: "25%",
+                    description: "Забронируйте заранее и получите скидку 25%!",
+                    price: "1,5 млн. руб."
+                },
+                {
+                    title: "Семейный пакет",
+                    discount: "30%",
+                    description: "Скидка 30% для семей от 4 человек!",
+                    price: "2,24 млн. руб."
+                },
+                {
+                    title: "Последняя минута",
+                    discount: "20%",
+                    description: "Горящие предложения со скидкой 20%!",
+                    price: "1,2 млн. руб."
+                }
+            ];
+            
+            const randomOffer = offers[Math.floor(Math.random() * offers.length)];
+            
+            showToast(
+                `🔥 ${randomOffer.title} - скидка ${randomOffer.discount}! ${randomOffer.description} Всего ${randomOffer.price}`,
+                'info'
+            );
+        }
+        
+        // Автоматическое показание специальных предложений при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показываем приветственное уведомление через 3 секунды
+            setTimeout(() => {
+                showToast('Добро пожаловать на сайт "Горные приключения"! У нас есть специальные предложения для вас.', 'info');
+            }, 3000);
+            
+            // Проверяем, есть ли подписка на уведомления
+            if (localStorage.getItem('specialOffersSubscription') === 'true') {
+                setTimeout(() => {
+                    showToast('Рады снова видеть вас! У нас появились новые акции.', 'info');
+                }, 6000);
+            }
+        });
+    </script>
+</body>
+</html>
